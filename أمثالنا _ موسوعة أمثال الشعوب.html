@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أمثالنا | موسوعة أمثال الشعوب — على غرار أرشيف أمثالنا</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        heritage: ['Amiri', 'serif'],
+                        latin: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        parchment: {
+                            50: '#FDFBF7',
+                            100: '#F7F3EA',
+                            200: '#EDE5D5',
+                            300: '#DFD2BA',
+                        },
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#B89228',
+                            600: '#9A761D',
+                        },
+                        olive: {
+                            700: '#3D5245',
+                            800: '#2E3F35',
+                        },
+                        charcoal: {
+                            800: '#1C2229',
+                            900: '#14191F',
+                            950: '#0E1216',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.35s ease-out forwards',
+                        'slide-up': 'slideUp 0.28s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(18px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Amiri, Cairo & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-scale: 1;
+        }
+        body {
+            transition: background-color 0.25s ease, color 0.25s ease;
+            font-size: calc(15px * var(--font-scale));
+        }
+        [dir="rtl"] body { font-family: 'Cairo', sans-serif; }
+        [dir="ltr"] body { font-family: 'Inter', 'Cairo', sans-serif; }
+        .font-proverb {
+            font-family: 'Amiri', 'Cairo', serif;
+            line-height: 1.85;
+        }
+        /* Subtle heritage pattern overlay for header */
+        .heritage-bg {
+            background-image: radial-gradient(rgba(184, 146, 40, 0.08) 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+        /* Hide scrollbars cleanly for horizontal chip rows */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-parchment-50 text-stone-900 dark:bg-charcoal-950 dark:text-stone-100 min-h-screen flex flex-col">
+
+    <!-- Heritage Header -->
+    <header class="bg-parchment-100 dark:bg-charcoal-900 border-b border-parchment-300 dark:border-stone-800 heritage-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+            <!-- Brand & Archival Subtitle -->
+            <div class="flex items-start sm:items-center gap-3.5">
+                <div class="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-olive-700 to-olive-800 dark:from-gold-500 dark:to-gold-600 flex items-center justify-center text-parchment-50 dark:text-charcoal-950 shadow-md">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 id="header-title" class="text-xl sm:text-2xl font-extrabold tracking-tight text-olive-800 dark:text-gold-400">
+                        أمثالنا | موسوعة أمثال الشعوب
+                    </h1>
+                    <p id="header-subtitle" class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mt-0.5 leading-relaxed">
+                        مستلهم من أرشيف «الأمثال الشعبية الفلسطينية — الكواشف الجلية في الأمثال الشعبية» للمؤلف فوزي حمد قديح (amthaluna.com)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Controls: Font Size, Language, Theme -->
+            <div class="flex flex-wrap items-center gap-2 self-end lg:self-center">
+                <!-- Font Size Controls -->
+                <div class="inline-flex items-center rounded-xl border border-parchment-300 dark:border-stone-700 bg-white dark:bg-charcoal-800 p-0.5">
+                    <button id="font-dec-btn" class="px-2.5 py-1.5 text-xs font-bold text-stone-700 dark:text-stone-200 hover:bg-parchment-100 dark:hover:bg-stone-700 rounded-lg transition" title="تصغير الخط">A-</button>
+                    <span class="w-px h-4 bg-parchment-300 dark:bg-stone-700"></span>
+                    <button id="font-inc-btn" class="px-2.5 py-1.5 text-xs font-bold text-stone-700 dark:text-stone-200 hover:bg-parchment-100 dark:hover:bg-stone-700 rounded-lg transition" title="تكبير الخط">A+</button>
+                </div>
+
+                <!-- Language Toggle -->
+                <button id="lang-toggle-btn" class="px-3.5 py-2 rounded-xl text-xs font-bold border border-parchment-300 dark:border-stone-700 bg-white dark:bg-charcoal-800 text-olive-800 dark:text-gold-400 hover:bg-parchment-100 dark:hover:bg-stone-700 transition">
+                    EN
+                </button>
+
+                <!-- Dark/Light Theme Toggle -->
+                <button id="theme-toggle-btn" class="p-2 rounded-xl border border-parchment-300 dark:border-stone-700 bg-white dark:bg-charcoal-800 text-stone-700 dark:text-gold-400 hover:bg-parchment-100 dark:hover:bg-stone-700 transition" aria-label="تبديل المظهر">
+                    <svg id="sun-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <svg id="moon-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Navigation Tabs -->
+    <nav class="sticky top-0 z-30 backdrop-blur-md bg-parchment-50/90 dark:bg-charcoal-950/90 border-b border-parchment-200 dark:border-stone-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2">
+            <button data-tab="archive" class="nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition bg-olive-700 text-parchment-50 dark:bg-gold-500 dark:text-charcoal-950 shadow-sm">
+                <span id="nav-archive">الأرشيف الرئيسي</span>
+            </button>
+            <button data-tab="comparisons" class="nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition text-stone-700 dark:text-stone-300 hover:bg-parchment-200 dark:hover:bg-charcoal-800">
+                <span id="nav-comparisons">المقارنات العالمية</span>
+            </button>
+            <button data-tab="favorites" class="nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition text-stone-700 dark:text-stone-300 hover:bg-parchment-200 dark:hover:bg-charcoal-800 inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-rose-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"/>
+                </svg>
+                <span id="nav-favorites">المفضلة</span>
+                <span id="fav-badge" class="text-xs px-1.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300">0</span>
+            </button>
+            <button data-tab="add" class="nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition text-stone-700 dark:text-stone-300 hover:bg-parchment-200 dark:hover:bg-charcoal-800 inline-flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                <span id="nav-add">أضف مثلاً</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- VIEW 1: Main Archive & Favorites -->
+        <section id="view-archive" class="space-y-6">
+            <!-- Search & Chip Filters -->
+            <div class="bg-white dark:bg-charcoal-900 rounded-2xl p-4 sm:p-5 border border-parchment-200 dark:border-stone-800 shadow-sm space-y-4">
+                <!-- Search Bar -->
+                <div class="relative">
+                    <svg class="w-5 h-5 absolute top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none start-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="ابحث بنص المثل، الشرح، الثقافة، أو المحور..." class="w-full ps-11 pe-10 py-3 rounded-xl border border-parchment-300 dark:border-stone-700 bg-parchment-50 dark:bg-charcoal-800 focus:outline-none focus:ring-2 focus:ring-olive-700 dark:focus:ring-gold-500 text-sm transition">
+                    <button id="clear-search-btn" class="hidden absolute top-1/2 -translate-y-1/2 end-3 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Culture Filter Chips -->
+                <div class="space-y-1.5">
+                    <span id="label-cultures" class="block text-xs font-bold text-stone-500 dark:text-stone-400">الثقافة / الأرشيف:</span>
+                    <div id="culture-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+                </div>
+
+                <!-- Concept Filter Chips -->
+                <div class="space-y-1.5">
+                    <span id="label-concepts" class="block text-xs font-bold text-stone-500 dark:text-stone-400">المفهوم الإنساني المشترك:</span>
+                    <div id="concept-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+                </div>
+            </div>
+
+            <!-- Stats & Reset Row -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+                <div class="flex items-center gap-4">
+                    <span>
+                        <span id="stat-count-label">النتائج المعروضة:</span>
+                        <strong id="stat-count" class="text-olive-800 dark:text-gold-400">0</strong>
+                    </span>
+                    <span id="view-context-badge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300">المفضلة</span>
+                </div>
+                <button id="reset-filters-btn" class="hidden text-xs font-bold text-olive-700 dark:text-gold-400 hover:underline">
+                    إعادة ضبط الفلاتر
+                </button>
+            </div>
+
+            <!-- Proverbs Grid -->
+            <div id="proverbs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden flex-col items-center justify-center py-16 px-4 text-center bg-white dark:bg-charcoal-900 rounded-2xl border border-dashed border-parchment-300 dark:border-stone-700">
+                <div class="w-16 h-16 rounded-2xl bg-parchment-100 dark:bg-charcoal-800 flex items-center justify-center mb-4 text-stone-400">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <h3 id="empty-title" class="text-lg font-bold text-stone-800 dark:text-stone-200">لا توجد أمثال مطابقة</h3>
+                <p id="empty-desc" class="text-sm text-stone-500 dark:text-stone-400 mt-1 max-w-md">جرّب تغيير كلمات البحث أو اختيار ثقافة أخرى.</p>
+            </div>
+        </section>
+
+        <!-- VIEW 2: Cross-Cultural Comparisons -->
+        <section id="view-comparisons" class="hidden space-y-6">
+            <div class="bg-white dark:bg-charcoal-900 rounded-2xl p-5 border border-parchment-200 dark:border-stone-800 shadow-sm">
+                <h2 id="comp-heading" class="text-lg sm:text-xl font-extrabold text-olive-800 dark:text-gold-400">المقارنات العالمية بين أرشيف «أمثالنا» وأمثال الشعوب</h2>
+                <p id="comp-subheading" class="text-sm text-stone-600 dark:text-stone-400 mt-1">
+                    يعرض هذا القسم الأمثال الفلسطينية الموثقة من موقع أمثالنا جنباً إلى جنب مع مقابلاتها الدلالية في الثقافات الأخرى تحت مفهوم إنساني واحد.
+                </p>
+            </div>
+            <div id="comparisons-list" class="space-y-5"></div>
+        </section>
+
+        <!-- VIEW 3: Add New Proverb Form -->
+        <section id="view-add" class="hidden max-w-2xl mx-auto">
+            <div class="bg-white dark:bg-charcoal-900 rounded-2xl border border-parchment-200 dark:border-stone-800 shadow-sm overflow-hidden">
+                <div class="px-6 py-4 bg-parchment-100 dark:bg-charcoal-800 border-b border-parchment-200 dark:border-stone-700">
+                    <h2 id="add-form-title" class="text-lg font-extrabold text-olive-800 dark:text-gold-400">إضافة مثل جديد إلى الموسوعة</h2>
+                    <p id="add-form-subtitle" class="text-xs text-stone-600 dark:text-stone-400 mt-0.5">تُحفظ الأمثال المضافة محلياً في متصفحك (localStorage).</p>
+                </div>
+                <form id="add-proverb-form" class="p-6 space-y-4">
+                    <div>
+                        <label id="f-label-text" class="block text-sm font-bold mb-1">نص المثل (مع التشكيل إن أمكن) *</label>
+                        <textarea id="f-text" required rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-300 dark:border-stone-700 bg-parchment-50 dark:bg-charcoal-800 text-sm focus:outline-none focus:ring-2 focus:ring-olive-700 dark:focus:ring-gold-500" placeholder="مثال: الصَّبْرُ مِفْتَاحُ الْفَرَجِ"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label id="f-label-culture" class="block text-sm font-bold mb-1">الثقافة *</label>
+                            <select id="f-culture" required class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-300 dark:border-stone-700 bg-parchment-50 dark:bg-charcoal-800 text-sm focus:outline-none focus:ring-2 focus:ring-olive-700 dark:focus:ring-gold-500"></select>
+                        </div>
+                        <div>
+                            <label id="f-label-concept" class="block text-sm font-bold mb-1">المفهوم المشترك *</label>
+                            <select id="f-concept" required class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-300 dark:border-stone-700 bg-parchment-50 dark:bg-charcoal-800 text-sm focus:outline-none focus:ring-2 focus:ring-olive-700 dark:focus:ring-gold-500"></select>
+                        </div>
+                    </div>
+                    <div>
+                        <label id="f-label-type" class="block text-sm font-bold mb-1">التصنيف التوثيقي</label>
+                        <select id="f-type" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-300 dark:border-stone-700 bg-parchment-50 dark:bg-charcoal-800 text-sm focus:outline-none focus:ring-2 focus:ring-olive-700 dark:focus:ring-gold-500">
+                            <option value="proverb">مثل شعبي</option>
+                            <option value="hadith">ملاحظة توثيقية / حديث شريف</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label id="f-label-explanation" class="block text-sm font-bold mb-1">الشرح والمعنى *</label>
+                        <textarea id="f-explanation" required rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-300 dark:border-stone-700 bg-parchment-50 dark:bg-charcoal-800 text-sm focus:outline-none focus:ring-2 focus:ring-olive-700 dark:focus:ring-gold-500" placeholder="اشرح معنى المثل والسياق الذي يُضرب فيه..."></textarea>
+                    </div>
+                    <div>
+                        <label id="f-label-equiv" class="block text-sm font-bold mb-1">مقابل عالمي (اختياري)</label>
+                        <input type="text" id="f-equiv" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-parchment-300 dark:border-stone-700 bg-parchment-50 dark:bg-charcoal-800 text-sm focus:outline-none focus:ring-2 focus:ring-olive-700 dark:focus:ring-gold-500" placeholder="e.g., Patience is a virtue">
+                    </div>
+                    <div class="pt-2 flex justify-end">
+                        <button type="submit" id="f-submit-btn" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-olive-700 hover:bg-olive-800 dark:bg-gold-500 dark:hover:bg-gold-600 text-parchment-50 dark:text-charcoal-950 shadow-sm transition active:scale-95">
+                            حفظ المثل في الأرشيف
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-parchment-200 dark:border-stone-800 bg-parchment-100 dark:bg-charcoal-900 py-5 px-4 text-center text-xs text-stone-600 dark:text-stone-400">
+        <p id="footer-text">أمثالنا | موسوعة أمثال الشعوب — مستلهم من أرشيف أمثالنا (amthaluna.com) وكتاب «الكواشف الجلية في الأمثال الشعبية».</p>
+    </footer>
+
+    <!-- Side-by-Side Details & Comparison Modal -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-charcoal-900 border border-parchment-300 dark:border-stone-700 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto animate-slide-up">
+            <div class="sticky top-0 flex items-center justify-between px-5 py-4 bg-parchment-100 dark:bg-charcoal-800 border-b border-parchment-200 dark:border-stone-700">
+                <h3 id="modal-heading" class="text-base font-extrabold text-olive-800 dark:text-gold-400">تفاصيل المثل والمقارنة العالمية</h3>
+                <button id="close-modal-btn" class="p-1.5 rounded-lg hover:bg-parchment-200 dark:hover:bg-stone-700 text-stone-500 dark:text-stone-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="modal-body" class="p-5 space-y-5"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-olive-800 dark:bg-gold-500 text-parchment-50 dark:text-charcoal-950 text-sm font-bold shadow-xl transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span id="toast-msg">تم النسخ بنجاح!</span>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. Structured Archival Dataset (amthaluna.com + World)
+           ========================================================= */
+        const CULTURES = [
+            { id: 'all', ar: 'الكل', en: 'All' },
+            { id: 'palestinian', ar: 'فلسطيني / أمثالنا', en: 'Palestinian / Amthaluna' },
+            { id: 'japanese', ar: 'ياباني', en: 'Japanese' },
+            { id: 'chinese', ar: 'صيني', en: 'Chinese' },
+            { id: 'turkish', ar: 'تركي', en: 'Turkish' },
+            { id: 'russian', ar: 'روسي', en: 'Russian' },
+            { id: 'english', ar: 'إنجليزي', en: 'English' },
+            { id: 'german', ar: 'ألماني', en: 'German' },
+            { id: 'spanish', ar: 'إسباني', en: 'Spanish' },
+            { id: 'french', ar: 'فرنسي', en: 'French' },
+            { id: 'italian', ar: 'إيطالي', en: 'Italian' },
+            { id: 'african', ar: 'إفريقي', en: 'African' }
+        ];
+
+        const CONCEPTS = [
+            { id: 'all', ar: 'الكل', en: 'All Concepts' },
+            { id: 'relief', ar: 'الصبر والفرج', en: 'Patience & Relief' },
+            { id: 'wisdom', ar: 'الحكمة والخبرة', en: 'Wisdom & Experience' },
+            { id: 'appearance', ar: 'الظاهر والباطن', en: 'Appearance vs Reality' },
+            { id: 'effort', ar: 'التوكل والعمل', en: 'Reliance & Effort' },
+            { id: 'company', ar: 'الصحبة والعلاقات', en: 'Company & Relations' }
+        ];
+
+        const DEFAULT_PROVERBS = [
+            {
+                id: 'am1',
+                text: 'دَخِّنْ عَلِيهَا تِنْجَلِي',
+                culture: 'palestinian',
+                concept: 'relief',
+                badgeType: 'proverb',
+                sourceAr: 'أمثالنا / الكواشف الجلية',
+                sourceEn: 'Amthaluna / Al-Kawashif Al-Jaliyya',
+                explanationAr: 'يقال عند اشتداد الأزمات، ومن الجلاء والنقاوة كالفرج بعد الضيق.',
+                explanationEn: 'Said when crises intensify, invoking clarity and relief after hardship.',
+                equivalents: [
+                    { culture: 'english', text: 'Every cloud has a silver lining', noteAr: 'وراء كل غيمة جانب مشرق', noteEn: 'Hope exists within every difficulty' },
+                    { culture: 'japanese', text: '明けない夜はない (Akenai yoru wa nai)', noteAr: 'ما من ليلٍ لا يعقبه فجر', noteEn: 'There is no night that does not dawn' }
+                ]
+            },
+            {
+                id: 'am2',
+                text: 'اقرأ الجواب من عنوانه',
+                culture: 'palestinian',
+                concept: 'wisdom',
+                badgeType: 'proverb',
+                sourceAr: 'أمثالنا / الكواشف الجلية',
+                sourceEn: 'Amthaluna / Al-Kawashif Al-Jaliyya',
+                explanationAr: 'يبين أن الأمور يمكن أن تعرف من أولها وحتى قبل أن نلمس نتائجها.',
+                explanationEn: 'Shows that outcomes can often be read from the very beginning before results appear.',
+                equivalents: [
+                    { culture: 'english', text: 'Coming events cast their shadows before', noteAr: 'الأحداث القادمة تُلقي بظلالها قبل وقوعها', noteEn: 'Early signs reveal what is to come' }
+                ]
+            },
+            {
+                id: 'am3',
+                text: 'اللِّي مَعَاهْ خَالْقُه مِينَ يْخَانْقُه',
+                culture: 'palestinian',
+                concept: 'effort',
+                badgeType: 'proverb',
+                sourceAr: 'أمثالنا / الكواشف الجلية',
+                sourceEn: 'Amthaluna / Al-Kawashif Al-Jaliyya',
+                explanationAr: 'أي أن الذي معه ربه الذي خلقه ويهديه ويرزقه لا يستطيع أحد من البشر أن يمنع رزقه أو يغلبه.',
+                explanationEn: 'Whoever has God the Creator by their side cannot be defeated or deprived of sustenance by anyone.',
+                equivalents: []
+            },
+            {
+                id: 'am4',
+                text: 'مش كُلْ الذْقُون بتِغْنِّمْ',
+                culture: 'palestinian',
+                concept: 'appearance',
+                badgeType: 'proverb',
+                sourceAr: 'أمثالنا / الكواشف الجلية',
+                sourceEn: 'Amthaluna / Al-Kawashif Al-Jaliyya',
+                explanationAr: 'بتغنم أي تكسب وتربح، يضرب للدلالة على أن القليل فقط يستفيد وليس كل من يملك المظهر يحقق المكسب.',
+                explanationEn: 'Only a few truly succeed; not everyone who carries the outward appearance attains real gain.',
+                equivalents: [
+                    { culture: 'english', text: 'All that glitters is not gold', noteAr: 'ليس كل ما يلمع ذهباً', noteEn: 'Appearances are not always real value' }
+                ]
+            },
+            {
+                id: 'am5',
+                text: 'التَم مَتْعُوسُ عَلَى خَايِبُ الرَّجا',
+                culture: 'palestinian',
+                concept: 'company',
+                badgeType: 'proverb',
+                sourceAr: 'أمثالنا / الكواشف الجلية',
+                sourceEn: 'Amthaluna / Al-Kawashif Al-Jaliyya',
+                explanationAr: 'التم أي تقابل ووافق، ويضرب عندما يجتمع شيئان أو شخصان لا يُرجى منهما خير.',
+                explanationEn: 'Used when two unfortunate people or unpromising situations come together.',
+                equivalents: [
+                    { culture: 'english', text: 'Birds of a feather flock together', noteAr: 'الطيور على أشكالها تقع (بالمعنى السلبي هنا)', noteEn: 'People of similar character gather (negative context)' }
+                ]
+            },
+            {
+                id: 'am6',
+                text: 'طُبْ طَبَّتَكْ العافية',
+                culture: 'palestinian',
+                concept: 'relief',
+                badgeType: 'proverb',
+                sourceAr: 'أمثالنا / الكواشف الجلية',
+                sourceEn: 'Amthaluna / Al-Kawashif Al-Jaliyya',
+                explanationAr: 'طب يعني يحضر للأمر دون سابق إنذار، في سياق المفاجأة والرزق.',
+                explanationEn: 'Used in the context of sudden arrival, surprise, and unexpected blessing or provision.',
+                equivalents: []
+            },
+            {
+                id: 'am7',
+                text: 'اعْقِلْهَا وَتَوَكَّلْ',
+                culture: 'palestinian',
+                concept: 'effort',
+                badgeType: 'hadith',
+                sourceAr: 'ملاحظة توثيقية — أرشيف أمثالنا',
+                sourceEn: 'Archival Note — Amthaluna',
+                explanationAr: 'ملاحظة توثيقية مهمة من أرشيف أمثالنا: هذا حديث نبوي شريف وليس مثلاً شعبياً كما هو شائع، والقول يعتمد على التوثيق وجمع الأخذ بالأسباب مع التوكل.',
+                explanationEn: 'Important archival note: This is a Prophetic Hadith, not a folk proverb as commonly thought; it emphasizes combining practical effort with trust in God.',
+                equivalents: [
+                    { culture: 'english', text: 'Trust in God, but tie your camel', noteAr: 'ترجمة إنجليزية شائعة للأخذ بالأسباب', noteEn: 'Widely cited in English for balancing effort and faith' }
+                ]
+            },
+            {
+                id: 'am8',
+                text: 'اللي إيده في المي مش مثل اللي إيده في النار',
+                culture: 'palestinian',
+                concept: 'wisdom',
+                badgeType: 'proverb',
+                sourceAr: 'تراث فلسطيني وشامي',
+                sourceEn: 'Palestinian & Levantine Heritage',
+                explanationAr: 'يُضرب لبيان الفارق الكبير بين من يراقب المشكلة من الخارج دون أذى، ومن يعيش معاناتها الحقيقية ويتجرع ألمها.',
+                explanationEn: 'Highlights the vast difference between observing hardship safely from afar and enduring it firsthand.',
+                equivalents: [
+                    { culture: 'english', text: 'The wearer best knows where the shoe pinches', noteAr: 'مرتدي الحذاء أدرى بموضع الألم فيه', noteEn: 'Only the person experiencing a problem truly feels its pain' }
+                ]
+            },
+            {
+                id: 'am9',
+                text: 'القرد في عين أمه غزال',
+                culture: 'palestinian',
+                concept: 'appearance',
+                badgeType: 'proverb',
+                sourceAr: 'أمثالنا / تراث عربي مشترك',
+                sourceEn: 'Amthaluna / Shared Arab Heritage',
+                explanationAr: 'يُقال في الحب والعاطفة التي تجعل المرء يرى من يحب في أبهى صورة مهما كانت عيوبه الظاهرة للآخرين.',
+                explanationEn: 'Love and affection make people see their loved ones as flawless regardless of what others perceive.',
+                equivalents: [
+                    { culture: 'english', text: 'Beauty is in the eye of the beholder', noteAr: 'الجمال في عين ناظره', noteEn: 'Standards of beauty are subjective' }
+                ]
+            },
+            {
+                id: 'am10',
+                text: 'عصفور في اليد ولا عشرة على الشجرة',
+                culture: 'palestinian',
+                concept: 'wisdom',
+                badgeType: 'proverb',
+                sourceAr: 'تراث عربي وفلسطيني',
+                sourceEn: 'Arab & Palestinian Heritage',
+                explanationAr: 'يدعو إلى القناعة والحكمة بالتمسك بالمكسب القليل المضمون بدلاً من المخاطرة به في سبيل وعد كبير غير مؤكد.',
+                explanationEn: 'It is wiser to hold onto a modest, certain gain than to risk it for a larger uncertain promise.',
+                equivalents: [
+                    { culture: 'english', text: 'A bird in the hand is worth two in the bush', noteAr: 'عصفور في اليد خير من اثنين في الأدغال', noteEn: 'Certainty outweighs speculative potential' }
+                ]
+            },
+            {
+                id: 'am11',
+                text: 'الصبر مفتاح الفرج',
+                culture: 'palestinian',
+                concept: 'relief',
+                badgeType: 'proverb',
+                sourceAr: 'تراث عربي وإسلامي',
+                sourceEn: 'Arab & Islamic Heritage',
+                explanationAr: 'يؤكد أن التحلي بالصبر والثبات عند الشدائد هو الطريق الأكيد للخروج من الضيق ونيل الفرج.',
+                explanationEn: 'Patience and perseverance during adversity are the surest keys to overcoming hardship.',
+                equivalents: [
+                    { culture: 'turkish', text: 'Sabır acıdır, meyvesi tatlıdır', noteAr: 'الصبر مر لكن ثمره حلو', noteEn: 'Patience is bitter, but its fruit is sweet' }
+                ]
+            },
+            {
+                id: 'am12',
+                text: 'الطمع ضيّع ما جمع',
+                culture: 'palestinian',
+                concept: 'wisdom',
+                badgeType: 'proverb',
+                sourceAr: 'تراث فلسطيني وعربي',
+                sourceEn: 'Palestinian & Arab Heritage',
+                explanationAr: 'تحذير من الجشع المفرط الذي يدفع صاحبه للمغامرة بكل ما يملكه فيخسر القديم والجديد معاً.',
+                explanationEn: 'Excessive greed often causes a person to risk and lose everything they had already gathered.',
+                equivalents: [
+                    { culture: 'russian', text: 'Жадность фраера сгубила', noteAr: 'الطمع يهلك صاحبه', noteEn: 'Greed ruins the greedy' },
+                    { culture: 'english', text: 'Greed loses all', noteAr: 'الطمع يضيع كل شيء', noteEn: 'Wanting too much leaves you with nothing' }
+                ]
+            },
+            {
+                id: 'am13',
+                text: 'الجار قبل الدار',
+                culture: 'palestinian',
+                concept: 'company',
+                badgeType: 'proverb',
+                sourceAr: 'تراث عربي أصيل',
+                sourceEn: 'Classical Arab Heritage',
+                explanationAr: 'يحث على السؤال عن الجيران وأخلاقهم قبل شراء البيت أو السكن فيه، لأن الجار الصالح أهم من فخامة المسكن.',
+                explanationEn: 'Inquire about your neighbors before choosing a house; good company matters more than the building.',
+                equivalents: [
+                    { culture: 'chinese', text: '远亲不如近邻 (Yuǎnqīn bùrú jìnlín)', noteAr: 'قريب بعيد لا يغني عن جار قريب', noteEn: 'A nearby neighbor is better than a distant relative' }
+                ]
+            },
+            {
+                id: 'am14',
+                text: 'المال السايب بعلّم السرقة',
+                culture: 'palestinian',
+                concept: 'effort',
+                badgeType: 'proverb',
+                sourceAr: 'تراث فلسطيني ومصري وشامي',
+                sourceEn: 'Palestinian & Levantine Heritage',
+                explanationAr: 'ينبه إلى أهمية حفظ الممتلكات والرقابة، فالإهمال وترك الأمور دون حراسة يغري ضعاف النفوس بالتعدي عليها.',
+                explanationEn: 'Carelessness and leaving valuables unguarded tempt even otherwise honest people to steal.',
+                equivalents: [
+                    { culture: 'english', text: 'Opportunity makes a thief', noteAr: 'الفرصة تصنع اللص', noteEn: 'Unchecked temptation leads to wrongdoing' }
+                ]
+            },
+            {
+                id: 'am15',
+                text: 'الحاجة أم الاختراع',
+                culture: 'palestinian',
+                concept: 'effort',
+                badgeType: 'proverb',
+                sourceAr: 'تراث عربي وعالمي',
+                sourceEn: 'Arab & Global Heritage',
+                explanationAr: 'عندما يواجه الإنسان ضيقاً أو نقصاً في الموارد، يتقد ذهنه لإيجاد حلول وأفكار إبداعية لم تكن لتخطر بباله في الرخاء.',
+                explanationEn: 'Facing urgent need or scarcity sparks creativity and drives people to invent practical solutions.',
+                equivalents: [
+                    { culture: 'english', text: 'Necessity is the mother of invention', noteAr: 'الحاجة أم الاختراع', noteEn: 'Difficult needs inspire inventive solutions' }
+                ]
+            },
+            {
+                id: 'am16',
+                text: 'ضربني وبكى، سبقني واشتكى',
+                culture: 'palestinian',
+                concept: 'appearance',
+                badgeType: 'proverb',
+                sourceAr: 'تراث فلسطيني وشامي',
+                sourceEn: 'Palestinian & Levantine Heritage',
+                explanationAr: 'يُقال في الظالم أو المخطئ الذي يبادر بالشكوى والتظلم لقلب الحقائق وإظهار نفسه بمظهر الضحية.',
+                explanationEn: 'Describes a wrongdoer who quickly plays the victim and complains first to twist the truth.',
+                equivalents: [
+                    { culture: 'russian', text: 'Сам виноват, а жалуется', noteAr: 'هو المذنب، ومع ذلك يشتكي', noteEn: 'He is at fault himself, yet he complains' }
+                ]
+            },
+            {
+                id: 'am17',
+                text: 'اللي بياكل على ضرسه بنفع نفسه',
+                culture: 'palestinian',
+                concept: 'effort',
+                badgeType: 'proverb',
+                sourceAr: 'تراث فلسطيني وشامي',
+                sourceEn: 'Palestinian & Levantine Heritage',
+                explanationAr: 'يُضرب للدلالة على أن كل إنسان مسؤول عن عمله وسعيه، وثمرة الجهد تعود لصاحبها أولاً.',
+                explanationEn: 'Everyone bears responsibility for their own effort, and each person reaps the fruit of their own labor.',
+                equivalents: [
+                    { culture: 'japanese', text: '自業自得 (Jigō jitoku)', noteAr: 'ما تزرعه تحصده', noteEn: 'You reap what you sow' }
+                ]
+            },
+            {
+                id: 'am18',
+                text: 'كل تأخيرة فيها خيرة',
+                culture: 'palestinian',
+                concept: 'relief',
+                badgeType: 'proverb',
+                sourceAr: 'تراث عربي وفلسطيني',
+                sourceEn: 'Arab & Palestinian Heritage',
+                explanationAr: 'دعوة للتفاؤل والرضا عند تأخر حدوث أمر ما، فغالباً ما يكون في هذا التأخير خير مخفي أو حماية من ضرر.',
+                explanationEn: 'Encourages optimism when plans are delayed, trusting that a hidden blessing may lie ahead.',
+                equivalents: [
+                    { culture: 'spanish', text: 'No hay mal que por bien no venga', noteAr: 'ما من شر إلا ويأتي بخير', noteEn: 'Every bad turn brings some good with it' }
+                ]
+            },
+            {
+                id: 'am19',
+                text: 'إذا كان الكلام من فضة فالسكوت من ذهب',
+                culture: 'palestinian',
+                concept: 'wisdom',
+                badgeType: 'proverb',
+                sourceAr: 'تراث عربي وعالمي',
+                sourceEn: 'Arab & Global Heritage',
+                explanationAr: 'يُعلي من قيمة الصمت الحكيم والتروي في الكلام، لأن الصمت في كثير من المواقف أنفع وأسلم من الحديث.',
+                explanationEn: 'Extols the value of thoughtful silence, which is often wiser and safer than speaking.',
+                equivalents: [
+                    { culture: 'german', text: 'Reden ist Silber, Schweigen ist Gold', noteAr: 'الكلام من فضة والسكوت من ذهب', noteEn: 'Speech is silver, silence is golden' }
+                ]
+            },
+            {
+                id: 'am20',
+                text: 'رحم الله امرأً عرف قدر نفسه',
+                culture: 'palestinian',
+                concept: 'wisdom',
+                badgeType: 'proverb',
+                sourceAr: 'تراث عربي وإسلامي',
+                sourceEn: 'Classical Arab & Islamic Heritage',
+                explanationAr: 'يدعو إلى الوعي بالذات والتواضع، وعدم تجاوز الإنسان لإمكاناته أو إنقاص قيمته الحقيقية.',
+                explanationEn: 'Calls for self-awareness and humility — knowing one’s true capabilities and limits.',
+                equivalents: [
+                    { culture: 'english', text: 'Know thyself (γνῶθι σεαυτόν)', noteAr: 'اعرف نفسك (حكمة إغريقية/عالمية)', noteEn: 'Classical maxim on self-knowledge' }
+                ]
+            },
+            {
+                id: 'am21',
+                text: 'من عاشر القوم أربعين يوماً صار منهم',
+                culture: 'palestinian',
+                concept: 'company',
+                badgeType: 'proverb',
+                sourceAr: 'تراث عربي وفلسطيني',
+                sourceEn: 'Arab & Palestinian Heritage',
+                explanationAr: 'يبين أثر الصحبة الطويلة والبيئة الاجتماعية في طبع سلوك الإنسان واكتسابه عادات من يخالطهم.',
+                explanationEn: 'Long association with a group deeply shapes a person’s habits, character, and outlook.',
+                equivalents: [
+                    { culture: 'english', text: 'Tell me who your friends are, and I will tell you who you are', noteAr: 'قل لي من تصاحب أقل لك من أنت', noteEn: 'Your companions reflect your character' }
+                ]
+            },
+            // Global Proverbs Linked by Concepts
+            {
+                id: 'w1',
+                text: '七転び八起き (Nana korobi, ya oki)',
+                culture: 'japanese',
+                concept: 'relief',
+                badgeType: 'proverb',
+                sourceAr: 'تراث ياباني',
+                sourceEn: 'Japanese Heritage',
+                explanationAr: 'اسقط سبع مرات، وقف في الثامنة — يدعو إلى المثابرة وتطبيع الفشل كمرحلة نحو الفرج والنجاح.',
+                explanationEn: 'Fall down seven times, stand up eight — resilience leads to triumph after hardship.',
+                equivalents: [
+                    { culture: 'palestinian', text: 'دَخِّنْ عَلِيهَا تِنْجَلِي', noteAr: 'الأمل بالفرج بعد اشتداد الأزمات', noteEn: 'Relief follows intense crises' }
+                ]
+            },
+            {
+                id: 'w2',
+                text: '未雨綢繆 (Dig the well before you are thirsty)',
+                culture: 'chinese',
+                concept: 'effort',
+                badgeType: 'proverb',
+                sourceAr: 'تراث صيني',
+                sourceEn: 'Chinese Heritage',
+                explanationAr: 'حفر البئر أفضل من انتظار المطر — يركز على الأخذ بالأسباب والاستعداد المبكر قبل وقوع الأزمات.',
+                explanationEn: 'Proactive preparation before a crisis strikes beats passively waiting for luck.',
+                equivalents: [
+                    { culture: 'palestinian', text: 'اعْقِلْهَا وَتَوَكَّلْ', noteAr: 'الأخذ بالأسباب أولاً ثم التوكل', noteEn: 'Taking practical precautions first' }
+                ]
+            },
+            {
+                id: 'w3',
+                text: 'Bir evde neşe varsa, saraya gerek yok',
+                culture: 'turkish',
+                concept: 'appearance',
+                badgeType: 'proverb',
+                sourceAr: 'تراث تركي',
+                sourceEn: 'Turkish Heritage',
+                explanationAr: 'لا يهم حجم القصر الذي تضحك فيه، المهم أن تضحك — يقدّم الجوهر الإنساني والسعادة على فخامة المظهر.',
+                explanationEn: 'If there is joy in a home, there is no need for a palace — substance over outward luxury.',
+                equivalents: [
+                    { culture: 'palestinian', text: 'مش كُلْ الذْقُون بتِغْنِّمْ', noteAr: 'عدم الاغترار بالمظاهر الخارجية', noteEn: 'Appearances do not guarantee real worth' }
+                ]
+            },
+            {
+                id: 'w4',
+                text: 'Семь раз отмерь, один раз отрежь',
+                culture: 'russian',
+                concept: 'wisdom',
+                badgeType: 'proverb',
+                sourceAr: 'تراث روسي',
+                sourceEn: 'Russian Heritage',
+                explanationAr: 'قِس سبع مرات واقطع مرة واحدة — أهمية الخبرة والتخطيط الدقيق قبل اتخاذ قرار لا رجعة فيه.',
+                explanationEn: 'Measure seven times, cut once — careful planning and wisdom prevent costly mistakes.',
+                equivalents: [
+                    { culture: 'palestinian', text: 'اقرأ الجواب من عنوانه', noteAr: 'قراءة المؤشرات والتبصر قبل النتائج', noteEn: 'Reading early signs with foresight' }
+                ]
+            },
+            {
+                id: 'w5',
+                text: 'A friend in need is a friend indeed',
+                culture: 'english',
+                concept: 'company',
+                badgeType: 'proverb',
+                sourceAr: 'تراث إنجليزي',
+                sourceEn: 'English Heritage',
+                explanationAr: 'الصديق وقت الضيق — المواقف الصعبة هي المعيار الحقيقي لصدق الصحبة والعلاقات.',
+                explanationEn: 'Hardship reveals the true value of friendship and loyal company.',
+                equivalents: [
+                    { culture: 'palestinian', text: 'التَم مَتْعُوسُ عَلَى خَايِبُ الرَّجا', noteAr: 'المقارنة العكسية في أثر الرفقة', noteEn: 'Contrasting view on the impact of company' }
+                ]
+            },
+            {
+                id: 'w6',
+                text: 'Petit à petit, l’oiseau fait son nid',
+                culture: 'french',
+                concept: 'effort',
+                badgeType: 'proverb',
+                sourceAr: 'تراث فرنسي',
+                sourceEn: 'French Heritage',
+                explanationAr: 'قليلاً قليلاً يبني الطائر عشه — الإنجازات الكبيرة تتحقق بالصبر والخطوات الصغيرة المتواصلة.',
+                explanationEn: 'Little by little, the bird builds its nest — steady effort builds great results.',
+                equivalents: [
+                    { culture: 'palestinian', text: 'الصبر مفتاح الفرج', noteAr: 'الثبات والصبر طريق النجاح', noteEn: 'Patience opens the door to relief' }
+                ]
+            },
+            {
+                id: 'w7',
+                text: 'Chi va piano, va sano e va lontano',
+                culture: 'italian',
+                concept: 'wisdom',
+                badgeType: 'proverb',
+                sourceAr: 'تراث إيطالي',
+                sourceEn: 'Italian Heritage',
+                explanationAr: 'من يسير بتمهل، يسير بأمان ويصل بعيداً — التروي والأناة أفضل من العجلة والتسرع.',
+                explanationEn: 'He who goes slowly, goes safely and goes far — deliberation triumphs over haste.',
+                equivalents: [
+                    { culture: 'palestinian', text: 'كل تأخيرة فيها خيرة', noteAr: 'التأني والتأخير قد يحملان الخير', noteEn: 'Delays can carry hidden blessings' }
+                ]
+            },
+            {
+                id: 'w8',
+                text: 'If you want to go fast, go alone; if you want to go far, go together',
+                culture: 'african',
+                concept: 'company',
+                badgeType: 'proverb',
+                sourceAr: 'تراث إفريقي',
+                sourceEn: 'African Heritage',
+                explanationAr: 'إن أردت أن تسرع فاذهب وحدك، وإن أردت أن تصل بعيداً فاذهب مع الجماعة — قيمة التعاون والصحبة الصالحة.',
+                explanationEn: 'Teamwork and good companionship carry you far further than going alone.',
+                equivalents: [
+                    { culture: 'palestinian', text: 'الجار قبل الدار', noteAr: 'أهمية الرفقة والبيئة الاجتماعية الصالحة', noteEn: 'The value of good neighbors and company' }
+                ]
+            }
+        ];
+
+        const UI_TEXT = {
+            ar: {
+                title: 'أمثالنا | موسوعة أمثال الشعوب',
+                subtitle: 'مستلهم من أرشيف «الأمثال الشعبية الفلسطينية — الكواشف الجلية في الأمثال الشعبية» للمؤلف فوزي حمد قديح (amthaluna.com)',
+                navArchive: 'الأرشيف الرئيسي',
+                navComparisons: 'المقارنات العالمية',
+                navFavorites: 'المفضلة',
+                navAdd: 'أضف مثلاً',
+                searchPlaceholder: 'ابحث بنص المثل، الشرح، الثقافة، أو المحور...',
+                labelCultures: 'الثقافة / الأرشيف:',
+                labelConcepts: 'المفهوم الإنساني المشترك:',
+                statCount: 'النتائج المعروضة:',
+                resetFilters: 'إعادة ضبط الفلاتر',
+                badgeProverb: 'مثل شعبي',
+                badgeHadith: 'ملاحظة توثيقية / حديث شريف',
+                btnDetails: 'التفاصيل والمقابل العالمي',
+                btnCopy: 'نسخ',
+                copiedToast: 'تم نسخ المثل بنجاح!',
+                favAdded: 'تم الحفظ في المفضلة',
+                favRemoved: 'تمت الإزالة من المفضلة',
+                addedToast: 'تمت إضافة المثل بنجاح!',
+                emptyTitle: 'لا توجد أمثال مطابقة',
+                emptyDesc: 'جرّب تغيير كلمات البحث أو اختيار ثقافة أخرى.',
+                compHeading: 'المقارنات العالمية بين أرشيف «أمثالنا» وأمثال الشعوب',
+                compSubheading: 'يعرض هذا القسم الأمثال الفلسطينية الموثقة من موقع أمثالنا جنباً إلى جنب مع مقابلاتها الدلالية في الثقافات الأخرى تحت مفهوم إنساني واحد.',
+                modalHeading: 'تفاصيل المثل والمقارنة العالمية',
+                sourceLabel: 'المصدر:',
+                equivHeading: 'المقابلات العالمية المرتبطة',
+                noEquiv: 'لا توجد مقابلات عالمية مسجلة بعد لهذا المثل.',
+                addFormTitle: 'إضافة مثل جديد إلى الموسوعة',
+                addFormSubtitle: 'تُحفظ الأمثال المضافة محلياً في متصفحك (localStorage).',
+                fText: 'نص المثل (مع التشكيل إن أمكن) *',
+                fCulture: 'الثقافة *',
+                fConcept: 'المفهوم المشترك *',
+                fType: 'التصنيف التوثيقي',
+                fExplanation: 'الشرح والمعنى *',
+                fEquiv: 'مقابل عالمي (اختياري)',
+                fSubmit: 'حفظ المثل في الأرشيف',
+                footer: 'أمثالنا | موسوعة أمثال الشعوب — مستلهم من أرشيف أمثالنا (amthaluna.com) وكتاب «الكواشف الجلية في الأمثال الشعبية».'
+            },
+            en: {
+                title: 'Amthaluna | Encyclopedia of World Proverbs',
+                subtitle: 'Inspired by the Palestinian archive "Al-Kawashif Al-Jaliyya" by Fawzi Hamad Qudaih (amthaluna.com)',
+                navArchive: 'Main Archive',
+                navComparisons: 'Global Comparisons',
+                navFavorites: 'Favorites',
+                navAdd: 'Add Proverb',
+                searchPlaceholder: 'Search proverb text, explanation, culture, or concept...',
+                labelCultures: 'Culture / Archive:',
+                labelConcepts: 'Shared Human Concept:',
+                statCount: 'Results shown:',
+                resetFilters: 'Reset Filters',
+                badgeProverb: 'Folk Proverb',
+                badgeHadith: 'Archival Note / Hadith',
+                btnDetails: 'Details & Global Match',
+                btnCopy: 'Copy',
+                copiedToast: 'Proverb copied to clipboard!',
+                favAdded: 'Saved to favorites',
+                favRemoved: 'Removed from favorites',
+                addedToast: 'New proverb added to archive!',
+                emptyTitle: 'No matching proverbs',
+                emptyDesc: 'Try changing your search query or selecting another culture.',
+                compHeading: 'Cross-Cultural Comparisons: Amthaluna & World Proverbs',
+                compSubheading: 'Palestinian proverbs documented from amthaluna.com side-by-side with their semantic equivalents across world cultures.',
+                modalHeading: 'Proverb Details & Cross-Cultural Comparison',
+                sourceLabel: 'Source:',
+                equivHeading: 'Linked World Equivalents',
+                noEquiv: 'No world equivalents linked yet for this entry.',
+                addFormTitle: 'Add a New Proverb',
+                addFormSubtitle: 'Added proverbs are saved locally in your browser (localStorage).',
+                fText: 'Proverb Text (with diacritics if possible) *',
+                fCulture: 'Culture *',
+                fConcept: 'Shared Concept *',
+                fType: 'Verification Type',
+                fExplanation: 'Explanation & Meaning *',
+                fEquiv: 'Global Equivalent (Optional)',
+                fSubmit: 'Save to Archive',
+                footer: 'Amthaluna | Encyclopedia of World Proverbs — Inspired by amthaluna.com and "Al-Kawashif Al-Jaliyya".'
+            }
+        };
+
+        /* =========================================================
+           2. State Management & Persistence
+           ========================================================= */
+        const KEYS = {
+            CUSTOM: 'amthaluna_custom_v1',
+            FAVS: 'amthaluna_favs_v1',
+            THEME: 'amthaluna_theme_v1',
+            LANG: 'amthaluna_lang_v1',
+            SCALE: 'amthaluna_scale_v1'
+        };
+
+        let state = {
+            lang: localStorage.getItem(KEYS.LANG) || 'ar',
+            theme: localStorage.getItem(KEYS.THEME) || 'light',
+            fontScale: parseFloat(localStorage.getItem(KEYS.SCALE) || '1'),
+            activeTab: 'archive', // 'archive' | 'comparisons' | 'favorites' | 'add'
+            searchQuery: '',
+            selectedCulture: 'all',
+            selectedConcept: 'all',
+            favorites: JSON.parse(localStorage.getItem(KEYS.FAVS) || '[]'),
+            proverbs: []
+        };
+
+        function loadProverbs() {
+            const custom = JSON.parse(localStorage.getItem(KEYS.CUSTOM) || '[]');
+            state.proverbs = [...custom, ...DEFAULT_PROVERBS];
+        }
+
+        function saveFavorites() {
+            localStorage.setItem(KEYS.FAVS, JSON.stringify(state.favorites));
+        }
+
+        /* =========================================================
+           3. Helpers
+           ========================================================= */
+        const getCultureLabel = (id) => (CULTURES.find(c => c.id === id) || {})[state.lang] || id;
+        const getConceptLabel = (id) => (CONCEPTS.find(c => c.id === id) || {})[state.lang] || id;
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2200);
+        }
+
+        function copyToClipboard(text) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            el.style.position = 'fixed';
+            el.style.opacity = '0';
+            document.body.appendChild(el);
+            el.select();
+            try {
+                document.execCommand('copy');
+                showToast(UI_TEXT[state.lang].copiedToast);
+            } catch (e) { console.error(e); }
+            document.body.removeChild(el);
+        }
+
+        /* =========================================================
+           4. Rendering Functions
+           ========================================================= */
+        function applyTheme() {
+            const html = document.documentElement;
+            const sun = document.getElementById('sun-icon');
+            const moon = document.getElementById('moon-icon');
+            if (state.theme === 'dark') {
+                html.classList.add('dark');
+                sun.classList.remove('hidden');
+                moon.classList.add('hidden');
+            } else {
+                html.classList.remove('dark');
+                sun.classList.add('hidden');
+                moon.classList.remove('hidden');
+            }
+        }
+
+        function applyFontScale() {
+            document.documentElement.style.setProperty('--font-scale', state.fontScale);
+        }
+
+        function applyLanguage() {
+            const t = UI_TEXT[state.lang];
+            document.documentElement.lang = state.lang;
+            document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+
+            document.getElementById('header-title').textContent = t.title;
+            document.getElementById('header-subtitle').textContent = t.subtitle;
+            document.getElementById('lang-toggle-btn').textContent = state.lang === 'ar' ? 'EN' : 'عربي';
+            document.getElementById('nav-archive').textContent = t.navArchive;
+            document.getElementById('nav-comparisons').textContent = t.navComparisons;
+            document.getElementById('nav-favorites').textContent = t.navFavorites;
+            document.getElementById('nav-add').textContent = t.navAdd;
+            document.getElementById('search-input').placeholder = t.searchPlaceholder;
+            document.getElementById('label-cultures').textContent = t.labelCultures;
+            document.getElementById('label-concepts').textContent = t.labelConcepts;
+            document.getElementById('stat-count-label').textContent = t.statCount;
+            document.getElementById('reset-filters-btn').textContent = t.resetFilters;
+            document.getElementById('empty-title').textContent = t.emptyTitle;
+            document.getElementById('empty-desc').textContent = t.emptyDesc;
+            document.getElementById('comp-heading').textContent = t.compHeading;
+            document.getElementById('comp-subheading').textContent = t.compSubheading;
+            document.getElementById('modal-heading').textContent = t.modalHeading;
+            document.getElementById('add-form-title').textContent = t.addFormTitle;
+            document.getElementById('add-form-subtitle').textContent = t.addFormSubtitle;
+            document.getElementById('f-label-text').textContent = t.fText;
+            document.getElementById('f-label-culture').textContent = t.fCulture;
+            document.getElementById('f-label-concept').textContent = t.fConcept;
+            document.getElementById('f-label-type').textContent = t.fType;
+            document.getElementById('f-label-explanation').textContent = t.fExplanation;
+            document.getElementById('f-label-equiv').textContent = t.fEquiv;
+            document.getElementById('f-submit-btn').textContent = t.fSubmit;
+            document.getElementById('footer-text').textContent = t.footer;
+
+            // Populate form selects
+            document.getElementById('f-culture').innerHTML = CULTURES.filter(c => c.id !== 'all')
+                .map(c => `<option value="${c.id}">${c[state.lang]}</option>`).join('');
+            document.getElementById('f-concept').innerHTML = CONCEPTS.filter(c => c.id !== 'all')
+                .map(c => `<option value="${c.id}">${c[state.lang]}</option>`).join('');
+
+            renderChips();
+            renderActiveView();
+        }
+
+        function renderChips() {
+            const cContainer = document.getElementById('culture-chips');
+            const mContainer = document.getElementById('concept-chips');
+
+            cContainer.innerHTML = CULTURES.map(c => {
+                const active = state.selectedCulture === c.id;
+                return `<button onclick="selectCulture('${c.id}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+                    active
+                        ? 'bg-olive-700 text-parchment-50 border-olive-700 dark:bg-gold-500 dark:text-charcoal-950 dark:border-gold-500'
+                        : 'bg-parchment-50 dark:bg-charcoal-800 text-stone-700 dark:text-stone-300 border-parchment-300 dark:border-stone-700 hover:bg-parchment-200 dark:hover:bg-stone-700'
+                }">${c[state.lang]}</button>`;
+            }).join('');
+
+            mContainer.innerHTML = CONCEPTS.map(m => {
+                const active = state.selectedConcept === m.id;
+                return `<button onclick="selectConcept('${m.id}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+                    active
+                        ? 'bg-gold-500 text-charcoal-950 border-gold-500 dark:bg-olive-700 dark:text-parchment-50 dark:border-olive-700'
+                        : 'bg-parchment-50 dark:bg-charcoal-800 text-stone-700 dark:text-stone-300 border-parchment-300 dark:border-stone-700 hover:bg-parchment-200 dark:hover:bg-stone-700'
+                }">${m[state.lang]}</button>`;
+            }).join('');
+        }
+
+        function renderActiveView() {
+            // Update nav button styling
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                const isActive = btn.dataset.tab === state.activeTab;
+                if (isActive) {
+                    btn.className = 'nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition bg-olive-700 text-parchment-50 dark:bg-gold-500 dark:text-charcoal-950 shadow-sm inline-flex items-center gap-1.5';
+                } else {
+                    btn.className = 'nav-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition text-stone-700 dark:text-stone-300 hover:bg-parchment-200 dark:hover:bg-charcoal-800 inline-flex items-center gap-1.5';
+                }
+            });
+
+            document.getElementById('fav-badge').textContent = state.favorites.length;
+
+            const vArchive = document.getElementById('view-archive');
+            const vComp = document.getElementById('view-comparisons');
+            const vAdd = document.getElementById('view-add');
+
+            vArchive.classList.add('hidden');
+            vComp.classList.add('hidden');
+            vAdd.classList.add('hidden');
+
+            if (state.activeTab === 'archive' || state.activeTab === 'favorites') {
+                vArchive.classList.remove('hidden');
+                document.getElementById('view-context-badge').classList.toggle('hidden', state.activeTab !== 'favorites');
+                renderArchiveGrid();
+            } else if (state.activeTab === 'comparisons') {
+                vComp.classList.remove('hidden');
+                renderComparisonsView();
+            } else if (state.activeTab === 'add') {
+                vAdd.classList.remove('hidden');
+            }
+        }
+
+        function getFilteredProverbs() {
+            const q = state.searchQuery.trim().toLowerCase();
+            return state.proverbs.filter(p => {
+                if (state.activeTab === 'favorites' && !state.favorites.includes(p.id)) return false;
+                if (state.selectedCulture !== 'all' && p.culture !== state.selectedCulture) return false;
+                if (state.selectedConcept !== 'all' && p.concept !== state.selectedConcept) return false;
+                if (q) {
+                    const hay = [
+                        p.text,
+                        p.explanationAr,
+                        p.explanationEn,
+                        getCultureLabel(p.culture),
+                        getConceptLabel(p.concept),
+                        ...(p.equivalents || []).map(e => e.text)
+                    ].join(' ').toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+        }
+
+        function renderArchiveGrid() {
+            const t = UI_TEXT[state.lang];
+            const filtered = getFilteredProverbs();
+            const grid = document.getElementById('proverbs-grid');
+            const empty = document.getElementById('empty-state');
+
+            document.getElementById('stat-count').textContent = filtered.length;
+            const hasFilter = state.searchQuery || state.selectedCulture !== 'all' || state.selectedConcept !== 'all';
+            document.getElementById('reset-filters-btn').classList.toggle('hidden', !hasFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                empty.classList.add('flex');
+                return;
+            }
+            empty.classList.add('hidden');
+            empty.classList.remove('flex');
+
+            grid.innerHTML = filtered.map((p, i) => {
+                const isFav = state.favorites.includes(p.id);
+                const exp = state.lang === 'ar' ? (p.explanationAr || p.explanationEn) : (p.explanationEn || p.explanationAr);
+                const isHadith = p.badgeType === 'hadith';
+                const hasEquiv = p.equivalents && p.equivalents.length > 0;
+
+                return `
+                <article class="bg-white dark:bg-charcoal-900 rounded-2xl border border-parchment-200 dark:border-stone-800 p-5 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-gold-400/70 dark:hover:border-gold-500/60 transition animate-fade-in" style="animation-delay: ${Math.min(i * 25, 220)}ms">
+                    <div>
+                        <!-- Badges -->
+                        <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-olive-700/10 text-olive-800 dark:bg-gold-500/15 dark:text-gold-400">
+                                ${getCultureLabel(p.culture)}
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-parchment-100 text-stone-700 dark:bg-charcoal-800 dark:text-stone-300 border border-parchment-200 dark:border-stone-700">
+                                ${getConceptLabel(p.concept)}
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold ${
+                                isHadith
+                                    ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-300 dark:border-amber-700'
+                                    : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300'
+                            }">
+                                ${isHadith ? t.badgeHadith : t.badgeProverb}
+                            </span>
+                        </div>
+
+                        <!-- Proverb Text -->
+                        <blockquote class="font-proverb text-xl sm:text-2xl font-bold text-stone-900 dark:text-parchment-50 mb-3">
+                            «${escapeHtml(p.text)}»
+                        </blockquote>
+
+                        <!-- Explanation -->
+                        <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed line-clamp-3">
+                            ${escapeHtml(exp)}
+                        </p>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="pt-4 mt-4 border-t border-parchment-200 dark:border-stone-800 flex items-center justify-between gap-2">
+                        <button onclick="openDetailModal('${p.id}')" class="flex-1 px-3 py-2 rounded-xl text-xs font-bold bg-parchment-100 hover:bg-parchment-200 dark:bg-charcoal-800 dark:hover:bg-stone-700 text-olive-800 dark:text-gold-400 transition truncate">
+                            ${t.btnDetails} ${hasEquiv ? `(${p.equivalents.length})` : ''}
+                        </button>
+                        <button onclick="handleCopy('${p.id}')" class="px-2.5 py-2 rounded-xl text-xs font-semibold border border-parchment-300 dark:border-stone-700 hover:bg-parchment-100 dark:hover:bg-stone-800 transition" title="${t.btnCopy}">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                        </button>
+                        <button onclick="handleToggleFav('${p.id}')" class="p-2 rounded-xl transition ${isFav ? 'bg-rose-50 dark:bg-rose-900/30 text-rose-500' : 'border border-parchment-300 dark:border-stone-700 text-stone-400 hover:text-rose-500'}" aria-label="Favorite">
+                            <svg class="w-4 h-4" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function renderComparisonsView() {
+            const list = document.getElementById('comparisons-list');
+            const paired = state.proverbs.filter(p => p.culture === 'palestinian' && p.equivalents && p.equivalents.length > 0);
+
+            list.innerHTML = paired.map(p => {
+                const exp = state.lang === 'ar' ? p.explanationAr : p.explanationEn;
+                return `
+                <article class="bg-white dark:bg-charcoal-900 rounded-2xl border border-parchment-200 dark:border-stone-800 overflow-hidden shadow-sm">
+                    <div class="px-5 py-2.5 bg-parchment-100 dark:bg-charcoal-800 border-b border-parchment-200 dark:border-stone-700 flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-olive-800 dark:text-gold-400">${getConceptLabel(p.concept)}</span>
+                        <span class="text-xs text-stone-500 dark:text-stone-400">${state.lang === 'ar' ? p.sourceAr : p.sourceEn}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-parchment-200 dark:divide-stone-800">
+                        <!-- Palestinian Source Side -->
+                        <div class="p-5 space-y-2">
+                            <span class="inline-block px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-olive-700/10 text-olive-800 dark:bg-gold-500/15 dark:text-gold-400">
+                                ${getCultureLabel('palestinian')}
+                            </span>
+                            <blockquote class="font-proverb text-xl font-bold text-stone-900 dark:text-parchment-50">
+                                «${escapeHtml(p.text)}»
+                            </blockquote>
+                            <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">${escapeHtml(exp)}</p>
+                        </div>
+
+                        <!-- World Equivalents Side -->
+                        <div class="p-5 space-y-3 bg-parchment-50/60 dark:bg-charcoal-950/40">
+                            ${p.equivalents.map(eq => `
+                                <div class="p-3 rounded-xl bg-white dark:bg-charcoal-800 border border-parchment-200 dark:border-stone-700 space-y-1">
+                                    <span class="inline-block text-[11px] font-bold text-gold-600 dark:text-gold-400">${getCultureLabel(eq.culture)}</span>
+                                    <p class="text-sm font-bold text-stone-900 dark:text-white" dir="ltr">${escapeHtml(eq.text)}</p>
+                                    <p class="text-xs text-stone-500 dark:text-stone-400">${escapeHtml(state.lang === 'ar' ? eq.noteAr : eq.noteEn)}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        /* =========================================================
+           5. Modal & Actions
+           ========================================================= */
+        window.selectCulture = (id) => { state.selectedCulture = id; renderChips(); renderArchiveGrid(); };
+        window.selectConcept = (id) => { state.selectedConcept = id; renderChips(); renderArchiveGrid(); };
+
+        window.handleCopy = (id) => {
+            const p = state.proverbs.find(i => i.id === id);
+            if (!p) return;
+            copyToClipboard(p.text);
+        };
+
+        window.handleToggleFav = (id) => {
+            const idx = state.favorites.indexOf(id);
+            if (idx === -1) {
+                state.favorites.push(id);
+                showToast(UI_TEXT[state.lang].favAdded);
+            } else {
+                state.favorites.splice(idx, 1);
+                showToast(UI_TEXT[state.lang].favRemoved);
+            }
+            saveFavorites();
+            renderActiveView();
+        };
+
+        window.openDetailModal = (id) => {
+            const p = state.proverbs.find(i => i.id === id);
+            if (!p) return;
+            const t = UI_TEXT[state.lang];
+            const exp = state.lang === 'ar' ? (p.explanationAr || p.explanationEn) : (p.explanationEn || p.explanationAr);
+            const src = state.lang === 'ar' ? (p.sourceAr || '') : (p.sourceEn || '');
+            const isHadith = p.badgeType === 'hadith';
+
+            document.getElementById('modal-body').innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-olive-700/10 text-olive-800 dark:bg-gold-500/15 dark:text-gold-400">${getCultureLabel(p.culture)}</span>
+                        <span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-parchment-100 dark:bg-charcoal-800 text-stone-700 dark:text-stone-300">${getConceptLabel(p.concept)}</span>
+                        <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${isHadith ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300'}">${isHadith ? t.badgeHadith : t.badgeProverb}</span>
+                    </div>
+                    <blockquote class="font-proverb text-2xl sm:text-3xl font-bold text-stone-900 dark:text-parchment-50">«${escapeHtml(p.text)}»</blockquote>
+                    <p class="text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-relaxed">${escapeHtml(exp)}</p>
+                    ${src ? `<p class="text-xs text-stone-500 dark:text-stone-400"><strong>${t.sourceLabel}</strong> ${escapeHtml(src)}</p>` : ''}
+                </div>
+
+                <div class="pt-4 border-t border-parchment-200 dark:border-stone-800 space-y-3">
+                    <h4 class="text-sm font-extrabold text-olive-800 dark:text-gold-400">${t.equivHeading}</h4>
+                    ${p.equivalents && p.equivalents.length > 0 ? p.equivalents.map(eq => `
+                        <div class="p-3.5 rounded-xl bg-parchment-50 dark:bg-charcoal-800 border border-parchment-200 dark:border-stone-700">
+                            <span class="text-xs font-bold text-gold-600 dark:text-gold-400">${getCultureLabel(eq.culture)}</span>
+                            <p class="text-base font-bold text-stone-900 dark:text-white mt-0.5" dir="ltr">${escapeHtml(eq.text)}</p>
+                            <p class="text-xs text-stone-600 dark:text-stone-400 mt-1">${escapeHtml(state.lang === 'ar' ? eq.noteAr : eq.noteEn)}</p>
+                        </div>
+                    `).join('') : `<p class="text-sm text-stone-500 dark:text-stone-400">${t.noEquiv}</p>`}
+                </div>
+            `;
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        /* =========================================================
+           6. Event Listeners & Init
+           ========================================================= */
+        function setupListeners() {
+            // Theme toggle
+            document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+                state.theme = state.theme === 'light' ? 'dark' : 'light';
+                localStorage.setItem(KEYS.THEME, state.theme);
+                applyTheme();
+            });
+
+            // Font size controls
+            document.getElementById('font-inc-btn').addEventListener('click', () => {
+                state.fontScale = Math.min(1.25, +(state.fontScale + 0.08).toFixed(2));
+                localStorage.setItem(KEYS.SCALE, state.fontScale);
+                applyFontScale();
+            });
+            document.getElementById('font-dec-btn').addEventListener('click', () => {
+                state.fontScale = Math.max(0.85, +(state.fontScale - 0.08).toFixed(2));
+                localStorage.setItem(KEYS.SCALE, state.fontScale);
+                applyFontScale();
+            });
+
+            // Language toggle
+            document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+                state.lang = state.lang === 'ar' ? 'en' : 'ar';
+                localStorage.setItem(KEYS.LANG, state.lang);
+                applyLanguage();
+            });
+
+            // Nav tabs
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.activeTab = btn.dataset.tab;
+                    renderActiveView();
+                });
+            });
+
+            // Search
+            const searchInput = document.getElementById('search-input');
+            const clearBtn = document.getElementById('clear-search-btn');
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                clearBtn.classList.toggle('hidden', !state.searchQuery);
+                renderArchiveGrid();
+            });
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                state.searchQuery = '';
+                clearBtn.classList.add('hidden');
+                renderArchiveGrid();
+            });
+
+            // Reset filters
+            document.getElementById('reset-filters-btn').addEventListener('click', () => {
+                state.searchQuery = '';
+                state.selectedCulture = 'all';
+                state.selectedConcept = 'all';
+                searchInput.value = '';
+                clearBtn.classList.add('hidden');
+                renderChips();
+                renderArchiveGrid();
+            });
+
+            // Modal close
+            const modal = document.getElementById('detail-modal');
+            const closeModal = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+            document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+            // Add proverb form
+            document.getElementById('add-proverb-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const text = document.getElementById('f-text').value.trim();
+                const culture = document.getElementById('f-culture').value;
+                const concept = document.getElementById('f-concept').value;
+                const badgeType = document.getElementById('f-type').value;
+                const explanation = document.getElementById('f-explanation').value.trim();
+                const equivText = document.getElementById('f-equiv').value.trim();
+
+                if (!text || !explanation) return;
+
+                const newItem = {
+                    id: 'custom_' + Date.now(),
+                    text,
+                    culture,
+                    concept,
+                    badgeType,
+                    sourceAr: 'إضافة مستخدم (محلية)',
+                    sourceEn: 'User Contribution (Local)',
+                    explanationAr: explanation,
+                    explanationEn: explanation,
+                    equivalents: equivText ? [{ culture: 'english', text: equivText, noteAr: 'مقابل مُضاف يدوياً', noteEn: 'Added equivalent' }] : []
+                };
+
+                const custom = JSON.parse(localStorage.getItem(KEYS.CUSTOM) || '[]');
+                custom.unshift(newItem);
+                localStorage.setItem(KEYS.CUSTOM, JSON.stringify(custom));
+                state.proverbs.unshift(newItem);
+
+                e.target.reset();
+                state.activeTab = 'archive';
+                renderActiveView();
+                showToast(UI_TEXT[state.lang].addedToast);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadProverbs();
+            applyTheme();
+            applyFontScale();
+            setupListeners();
+            applyLanguage();
+        });
+    </script>
+</body>
+</html>
